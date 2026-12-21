@@ -22,11 +22,11 @@ I will create a comparison function that uses string comparison operators to det
 | 10 |	Library |	31 | Library |
 | 11 |	Cafeteria |	17 | Tutoring |
 
-I predict that Cafeteria(11) will come first because it is first alphabetically, followed by Computer Lab(24) as it is next alphabetically. As Library is the next alphabetically it will come next, but as there 2 IDs with the location Library, the smaller ID Library(10) will come first, followed by Library(31). Finally Tutoring(17) will be at the end because it is last alphabetically.
+I predict that Cafeteria(11) will come first because it is first alphabetically, followed by Computer Lab(24) as it is next alphabetically. As Library is the next alphabetically it will come next, but as there are 2 IDs with the location Library, the smaller ID Library(10) will come first, followed by Library(31). Finally Tutoring(17) will be at the end because it is last alphabetically.
 
 ### Modifications to Initial Plan
 
-The final implementation follows my initial plan without any major changes. Instead of creating a new buffer for each merge, a single temporary buffer is allocated and reused throughout the recursive merge sort. Whenever 2 comparison keys are equal the left record is selected to maintain stability. Checks were added to handle empty and single vector records, as well as loops to copy any remaining records after either half has been exhausted. 
+The final implementation follows my initial plan without any major changes. Instead of creating a new buffer for each merge, a single temporary buffer is allocated and reused throughout the recursive merge sort. Whenever 2 comparison keys are equal the left record is selected to maintain stability. Checks were added to handle empty and single-record vectors, as well as loops to copy any remaining records after either half has been exhausted. 
 
 ## How to Compile and Run
 
@@ -99,13 +99,13 @@ Right run: Cafeteria(11), Library(10), Tutoring(17)
 
 Merged Run: Cafeteria(11), Computer Lab(24), Library(10), Library(31), Tutoring(17)
 
-As both runs are already sorted, comparing the first remaining record of each run allows the algorithm to select the smallest remaining record. This maintains the correct ordering as records are copied into the buffer. Once one run is exhausted, the remaining records from the other run and copied into the buffer using while loops. The final for loop copies the merged records back into the original vector.
+As both runs are already sorted, comparing the first remaining record of each run allows the algorithm to select the smallest remaining record. This maintains the correct ordering as records are copied into the buffer. Once one run is exhausted, the remaining records from the other run are copied into the buffer using while loops. The final for loop copies the merged records back into the original vector.
 
 ### 2. Explain the Tie
 
 A stable sorting algorithm preserves the original relative order of records with equal comparison keys. If the records were sorted by location alone, Library(31) would stay before Library(10), as that is the order they originally appeared. 
 My implementation of merge sort guarantees stability because when 2 records have equal comparison keys, the record from the left run is selected first. 
-However, as the assignment has both Location names and numerical IDs to be compared, and both have the same location of Library, Ids are compared instead. Library(10) is placed before Library(31) as 10 is smaller than 30. This does not violate stability as their full comparison keys are not equal. 
+However, as the assignment has both Location names and numerical IDs to be compared, and both have the same location of Library, Ids are compared instead. Library(10) is placed before Library(31) as 10 is smaller than 31. This does not violate stability as their full comparison keys are not equal. 
 
 ### 3. Account for the cost
 
@@ -114,8 +114,8 @@ The temporary buffer created in sortRooms() requires O(n) extra storage, and is 
 ### 4. Connect to Assignment 6
 
 The hash table from Assignment 6 is useful because it allows room locations to be looked up by their IDs without searching the entire directory. However, the hash function determines which bucket a record belongs to based on its ID rather than its location name. Because of this, printing the directory in a hash-bucket order would make it difficult to find locations by name. 
-Merge sort solves this by organizing the records alphabetically by location. While the hash table is useful for looking up individual rooms, the sorted vector is more useful for displaying the entire directory in an easily browsable order. 
+Merge sort solves this by organizing the records alphabetically by location. While the hash table is useful for looking up individual rooms, the sorted vector is more useful for displaying the entire directory in an easily viewable order. 
 
 ## AI Use and Source Attribution
 My merge sort implementation was adapted from the example provided in Assignment 7. I modified the example to sort room records instead of numbers, and use a comparison function that compares both location names and numerical IDs. I used Assignment 6 as a reference, but no files were directly reused.
-ChatGPT was used to assist in creating CampusSort.cpp, main.cpp, and student_tests.cpp. When implementing student_tests.cpp the original file would just output a generic pass or fail state, so I modified this file to actually output results from the tests done. I verified the implementation by reviewing the code, and compiling and running the programs with MSYS2. All results matched the expected results, and the public validator ran without fail.
+ChatGPT was used to assist in creating CampusSort.cpp, main.cpp, and student_tests.cpp. When implementing student_tests.cpp the original file would just output a generic pass or fail state, so I modified this file to actually output results from the tests done. I verified the implementation by reviewing the code, and compiling and running the programs with MSYS2. All results matched the expected results, and all 8 public validator tests passed.
