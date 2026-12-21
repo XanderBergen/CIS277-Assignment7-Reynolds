@@ -1,4 +1,4 @@
-# Assignment 6: Campus Directory Sorting — Merge Sort or Heapsort 
+# Assignment 7: Campus Directory Sorting — Merge Sort or Heapsort 
 
 ## Student
 
