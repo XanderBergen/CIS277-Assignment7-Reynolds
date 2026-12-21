@@ -7,7 +7,7 @@
 
 ## Design
 
-### Intial Plan
+### Initial Plan
 
 I will adapt the provided merge sort example to work with a vector of room records instead of numbers. I will recursively divide the vector into smaller ranges and use a temporary buffer to merge the records back together in the proper order. 
 I will create a comparison function that uses string comparison operators to determine which location comes first alphabetically. If locations are equal, the function will compare their numerical IDs instead. During each merge, I will use this function to determine which record to copy into the buffer next. 
@@ -26,7 +26,7 @@ I predict that Cafeteria(11) will come first because it is first alphabetically,
 
 ### Modifications to Initial Plan
 
-The final implementation follows my initial plan without any major changes. Instead of creating a new buffer for each murge, a single temporary buffer is allocated and reused throughout the recursive merge sort. Whenever 2 comparison keys are equal the left record is selected to maintain stability. Checks were added to handle empty and single vector records, as well as loops to copy any remaining records after either half has been exhausted. 
+The final implementation follows my initial plan without any major changes. Instead of creating a new buffer for each merge, a single temporary buffer is allocated and reused throughout the recursive merge sort. Whenever 2 comparison keys are equal the left record is selected to maintain stability. Checks were added to handle empty and single vector records, as well as loops to copy any remaining records after either half has been exhausted. 
 
 ## How to Compile and Run
 
@@ -87,7 +87,7 @@ Each student test checks the number of records, room IDs, and location names aga
 ### 1. Trace 1 Step
 
 Left Run: Computer Lab(24), Library(31)
-Right run: Cafeteria(11), Library(10), Toturing(17)
+Right run: Cafeteria(11), Library(10), Tutoring(17)
 
 | Step | Left Front | Right Front | Selected Record | Reason |
 |---|---|---|---|---|
@@ -99,18 +99,18 @@ Right run: Cafeteria(11), Library(10), Toturing(17)
 
 Merged Run: Cafeteria(11), Computer Lab(24), Library(10), Library(31), Tutoring(17)
 
-As both runs are already sorted, comparing the firsdt remaining record of each run allows the algorithmn to select the smallest remaining record. This maintains the correct ordering as records are copied into the buffer. Once one run is exhausted, the remaining records from the other run and copied into the buffer using while loops. The final for loop copies the merged records back into the original vector.
+As both runs are already sorted, comparing the first remaining record of each run allows the algorithm to select the smallest remaining record. This maintains the correct ordering as records are copied into the buffer. Once one run is exhausted, the remaining records from the other run and copied into the buffer using while loops. The final for loop copies the merged records back into the original vector.
 
 ### 2. Explain the Tie
 
-A stable sorting algorthm preserves the orginal relative order of records with equal comparison keys. If the records were sorted by location alone, Library(31) would stay before Library(10), as that is the order they originally appeared. 
+A stable sorting algorithm preserves the original relative order of records with equal comparison keys. If the records were sorted by location alone, Library(31) would stay before Library(10), as that is the order they originally appeared. 
 My implementation of merge sort guarantees stability because when 2 records have equal comparison keys, the record from the left run is selected first. 
 However, as the assignment has both Location names and numerical IDs to be compared, and both have the same location of Library, Ids are compared instead. Library(10) is placed before Library(31) as 10 is smaller than 30. This does not violate stability as their full comparison keys are not equal. 
 
 ### 3. Account for the cost
 
 Merge sort has a worst-case comparison complexity of O(n log n). The recursive calls in mergeRange() divide the vector in half, leading to O(log n) levels of recursion. The first while loop compares the front records of both sorted runs, performing at most n comparisons across each level. Combining these gives a worst-case complexity of O(n log n).
-The temporary buffer created in sortRooms() requires O(n) extra storage, and is reused throughout the sorting procerss. The recursive call stack requires an additional O(log n) space. Combining these gives O(n + log n), which simplifies to O(n) extra space.
+The temporary buffer created in sortRooms() requires O(n) extra storage, and is reused throughout the sorting process. The recursive call stack requires an additional O(log n) space. Combining these gives O(n + log n), which simplifies to O(n) extra space.
 ### 4. Connect to Assignment 6
 
 The hash table from Assignment 6 is useful because it allows room locations to be looked up by their IDs without searching the entire directory. However, the hash function determines which bucket a record belongs to based on its ID rather than its location name. Because of this, printing the directory in a hash-bucket order would make it difficult to find locations by name. 
